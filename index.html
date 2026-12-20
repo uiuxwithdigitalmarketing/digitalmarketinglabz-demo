@@ -141,22 +141,46 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 </div></section>
 
 <style>
-.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.proj{position:relative;border-radius:var(--r);overflow:hidden;min-height:380px;display:flex;align-items:end;padding:28px;isolation:isolate;cursor:pointer}
-.proj:nth-child(1){grid-column:span 7}.proj:nth-child(2){grid-column:span 5}.proj:nth-child(3){grid-column:span 5}.proj:nth-child(4){grid-column:span 7}
-.proj .art{position:absolute;inset:0;z-index:-1;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.proj:hover .art{transform:scale(1.06)}
-.proj .art i{position:absolute;border-radius:50%}
-.proj h3{font-size:clamp(24px,2.6vw,34px)}.proj small{display:block;color:rgba(255,255,255,.75);margin-top:6px;font-size:14px}
-.proj .go{position:absolute;top:24px;right:24px;width:54px;height:54px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:22px;transform:scale(0) rotate(-45deg);transition:transform .4s}
-.proj:hover .go{transform:scale(1) rotate(0)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{display:flex;flex-direction:column;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:border-color .4s,transform .4s}
+.proj:hover{border-color:rgba(185,166,255,.4);transform:translateY(-4px)}
+.proj.wide{grid-column:1/-1}
+.stage2{position:relative;aspect-ratio:16/10.4;margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--k) 0%,transparent 62%),linear-gradient(180deg,#1b1636,#120f24);overflow:hidden}
+.proj.wide .stage2{aspect-ratio:16/8.2}
+.dev{position:absolute;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.scr{position:relative;overflow:hidden;background:#fff}
+.scr img{display:block;width:100%;height:auto}
+.scr .col{width:100%;background-repeat:no-repeat}
+/* desktop monitor */
+.dk{left:9%;top:6%;width:68%}
+.dk .bz{background:#0e0d14;border:1px solid #2c2a3a;border-radius:clamp(6px,1.2vw,14px);padding:2.2% 2.2% 2.6%}
+.dk .scr{aspect-ratio:16/10;border-radius:3px}
+.dk .rail{transition:transform 3.5s cubic-bezier(.45,.05,.3,1)}
+.proj:hover .dk .rail{transform:translateY(-19.2%)}
+.dk .neck{width:14%;height:clamp(10px,2.6vw,34px);margin:0 auto;background:linear-gradient(90deg,#24222e,#3a3748,#24222e)}
+.dk .base{width:34%;height:clamp(4px,.8vw,10px);margin:0 auto;border-radius:6px 6px 2px 2px;background:#2c2a38}
+/* tablet */
+.tb{right:5%;bottom:5%;width:25%}
+.tb .bz{background:#0e0d14;border:1px solid #2c2a3a;border-radius:clamp(8px,1.6vw,20px);padding:6%}
+.tb .scr{aspect-ratio:3/4;border-radius:clamp(3px,.5vw,6px)}
+/* phone */
+.ph{left:4%;bottom:5%;width:12.5%}
+.ph .bz{background:#0e0d14;border:1px solid #2c2a3a;border-radius:clamp(10px,2vw,26px);padding:7% 6%}
+.ph .scr{aspect-ratio:390/844;border-radius:clamp(7px,1.4vw,18px)}
+.ph .scr::before{content:"";position:absolute;z-index:2;top:2.2%;left:50%;width:30%;height:3%;transform:translateX(-50%);border-radius:99px;background:#0e0d14}
+.proj.wide .dk{left:20%;width:52%;top:5%}.proj.wide .tb{right:9%;width:20%}.proj.wide .ph{left:9%;width:10%}
+.proj:hover .tb{transform:translateY(-6px)}.proj:hover .ph{transform:translateY(-10px)}
+.pinfo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 26px 26px}
+.pinfo h3{font-size:clamp(20px,2vw,26px)}.pinfo small{display:block;color:var(--mute);margin-top:6px;font-size:14px}
+.pinfo .go{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .3s}
+.proj:hover .go{background:#fff;color:#000;transform:rotate(45deg)}
 .note{color:var(--mute);font-size:13px;margin-top:18px}
-@media(max-width:820px){.proj{grid-column:1/-1!important;min-height:300px}}
+@media(max-width:860px){.work{grid-template-columns:1fr}.proj.wide .stage2{aspect-ratio:16/10.4}.proj.wide .dk{left:9%;width:68%;top:6%}.proj.wide .tb{right:5%;width:25%}.proj.wide .ph{left:4%;width:12.5%}}
+@media(prefers-reduced-motion:reduce){.proj:hover .dk .rail{transform:none}}
 </style>
 <section class="sec" id="work" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><h2>Selected work</h2><p>Websites, apps and campaigns built for small businesses and growing brands.</p></div>
+  <div class="head rv"><h2>Selected work</h2><p>Live websites and stores built for real businesses — shown on desktop, tablet and mobile.</p></div>
   <div class="work" id="wk"></div>
-  <p class="note">Sample projects shown for demo purposes.</p>
 </div></section>
 
 <style>
@@ -249,12 +273,23 @@ const pr=[
  ['Premium','$899','E-commerce, business, news and listing sites',['Product-focused design','WordPress website development','10+ mobile- and SEO-friendly pages','Product gallery + payment gateway setup','Domain + hosting free for the first year','1 month maintenance'],0]];
 $('#pr').innerHTML=pr.map(([n,a,f,l,h],i)=>`<div class="plan rv${h?' hot':''}" style="transition-delay:${i*.1}s">${h?'<span class="tag">Most popular</span>':''}<h3>${n.toUpperCase()}</h3><div class="amt">${a} <small>one-time</small></div><p class="for">${f}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Get started →</a></div>`).join('');
 
+const G={n:[1280,495,640,358,390,349],r:[1164,450,581,325,390,394]};
 const wk=[
- ['Nova Earbuds','E-commerce website · Consumer tech','linear-gradient(135deg,#2b1055,#7597de)',[['#ff5a36',220,'20%','55%'],['#b9a6ff',120,'62%','20%']]],
- ['Bloom Skincare','Local SEO + social ads · Beauty','linear-gradient(135deg,#ff9a8b,#c2306b)',[['#fff3',260,'60%','40%'],['#ffd1c4',90,'20%','20%']]],
- ['Orbit Fintech','Hybrid mobile app · SaaS','linear-gradient(135deg,#0f3d3a,#3de0c4)',[['#0c0a17',180,'70%','60%'],['#fff6',70,'25%','30%']]],
- ['Peak Running','Google Ads campaign · Sportswear','linear-gradient(135deg,#1a1030,#ff5a36)',[['#ffb36b',240,'30%','60%'],['#b9a6ff',110,'75%','25%']]]];
-$('#wk').innerHTML=wk.map(([t,s,g,o])=>`<a class="proj rv" href="#contact"><div class="art" style="background:${g}">${o.map(([c,z,x,y])=>`<i style="background:radial-gradient(circle at 30% 30%,#fff8,${c} 45%,transparent 72%);width:${z}px;height:${z}px;left:${x};top:${y};transform:translate(-50%,-50%)"></i>`).join('')}</div><div><h3>${t}</h3><small>${s}</small></div><span class="go">↗</span></a>`).join('');
+ ['DirectWay Recycling','E-waste recycling · Ontario','https://directwayrecycling.ca/','directway','#2f7d32','n'],
+ ['JS Legal Consulting','Business incorporation · Ontario','https://jslegalconsulting.ca/','jslegal','#e89a1c','n'],
+ ['Natasha Mann Artistry','Bridal makeup artist','https://natashamannartistry.com/','natasha','#c98b6b','n'],
+ ['Rugs Place','Persian rug store · WooCommerce','https://rugs-place.com/','rugs','#8b2c2c','r'],
+ ['S&V Millets','Millet products store · WooCommerce','https://svmillets.com/','svmillets','#7fb71f','n'],
+ ['Kalm Beauty & Wellness','Skincare & wellness studio','https://kalmbeautywellness.com/','kalm','#1fae9b','n'],
+ ['OPSEU Local 374','Union local · Mackenzie Health','https://opseulocal374.org/','opseu','#2d58c6','n']];
+const cols=(f,iw,ih,cw,hb)=>{const sz=(iw/cw*100).toFixed(2)+'% auto',bx=(cw/(iw-cw)*100).toFixed(2)+'%';return `<div class="col" style="aspect-ratio:${cw}/${ih};background-image:url(${f});background-size:${sz};background-position:0 0"></div><div class="col" style="aspect-ratio:${cw}/${hb};background-image:url(${f});background-size:${sz};background-position:${bx} 0"></div>`};
+$('#wk').innerHTML=wk.map(([t,s,u,k,c,g],i)=>{const [iw,ih,tc,th,mc,mh]=G[g],w='work/'+k;return `<a class="proj rv${i===0?' wide':''}" href="${u}" target="_blank" rel="noopener" style="--k:${c}66;transition-delay:${i%2*.1}s" aria-label="${t.replace('&','&amp;')} — open live site in a new tab">
+<figure class="stage2">
+ <div class="dev dk"><div class="bz"><div class="scr"><div class="rail"><img src="${w}-d1.jpg" alt="${t.replace('&','&amp;')} website on desktop" loading="lazy" width="${iw}" height="${ih}"><img src="${w}-d2.jpg" alt="" loading="lazy" width="${iw}" height="${ih}"></div></div></div><div class="neck"></div><div class="base"></div></div>
+ <div class="dev tb"><div class="bz"><div class="scr" role="img" aria-label="${t.replace('&','&amp;')} website on tablet">${cols(w+'-t.jpg',iw,ih,tc,th)}</div></div></div>
+ <div class="dev ph"><div class="bz"><div class="scr" role="img" aria-label="${t.replace('&','&amp;')} website on mobile">${cols(w+'-m.jpg',iw,ih,mc,mh)}</div></div></div>
+</figure>
+<div class="pinfo"><div><h3>${t.replace('&','&amp;')}</h3><small>${s}</small></div><span class="go" aria-hidden="true">↗</span></div></a>`}).join('');
 
 const pc=[['Discover','A focused call to understand your business, customers and goals.','25%'],['Plan','A clear scope, page plan and quote for you to approve.','50%'],['Build','Your site, app or campaign built, reviewed and refined with you.','75%'],['Launch & grow','We go live, then track results and keep improving.','100%']];
 $('#pc').innerHTML=pc.map(([h,p,w],i)=>`<div class="step rv" style="--w:${w};transition-delay:${i*.1}s"><b>0${i+1}</b><h3>${h}</h3><p>${p}</p><div class="bar"><i></i></div></div>`).join('');
