@@ -39,8 +39,8 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 </style>
 <header id="hd"><div class="wrap nav">
   <a class="logo" href="#top"><i></i>DM Labz</a>
-  <nav class="menu" id="menu"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Start a project</a>
+  <nav class="menu" id="menu"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Free preview</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></header>
 
@@ -53,6 +53,7 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 .hero h1 span:nth-child(3) b{animation-delay:.24s}
 .hero p{max-width:520px;color:var(--mute);font-size:18px;margin:28px 0 34px;opacity:0;animation:fade 1s .6s forwards}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1s .8s forwards}
+.trust{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:14px;opacity:0;animation:fade 1s 1s forwards}.trust li::before{content:"✓ ";color:var(--c);font-weight:700}
 @keyframes up{to{transform:none}}@keyframes fade{to{opacity:1}}
 .stage{position:relative;aspect-ratio:1;perspective:1100px}
 .orb{position:absolute;border-radius:50%;filter:blur(0)}
@@ -81,9 +82,10 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
   <div class="glow"></div>
   <div class="wrap">
     <div>
-      <h1><span><b>We grow</b></span><span><b>brands in</b></span><span><b>motion.</b></span></h1>
-      <p>Digital Marketing Labz builds websites, apps and local marketing for small businesses — quality work at prices that make sense for a growing team.</p>
-      <div class="cta"><a class="btn" href="#contact">Start a project →</a><a class="btn ghost" href="#work">See our work</a></div>
+      <h1><span><b>Be the one</b></span><span><b>customers</b></span><span><b>find first.</b></span></h1>
+      <p>Websites and local SEO for small businesses. We build your site, set up your Google presence and get you in front of the people already searching for what you sell.</p>
+      <div class="cta"><a class="btn" href="#contact">Get my free preview →</a><a class="btn ghost" href="#work">See our work</a></div>
+      <ul class="trust"><li>Free homepage preview</li><li>Fixed prices from $99</li><li>Real people, not a ticket queue</li></ul>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="orb o1"></div><div class="ring"></div><div class="ring"></div>
@@ -116,9 +118,33 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 .card:hover::before{opacity:.22}
 @media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.svc{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="services"><div class="wrap">
-  <div class="head rv"><h2>Everything you need to get found and grow.</h2><p>Six services under one roof — from your first domain to the ads that bring in customers.</p></div>
+<style>
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.why div{padding:30px 26px;border-radius:var(--r);border:1px solid var(--line)}
+.why b{display:block;font:800 15px Syne,sans-serif;color:var(--a);margin-bottom:16px}
+.why h3{font-size:22px;margin-bottom:10px}.why p{margin:0;color:var(--mute)}
+@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.why{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="why"><div class="wrap">
+  <div class="head rv"><h2>Showing up first is the whole game.</h2><p>Most local businesses don't lose customers to better competitors. They lose them to competitors who are easier to find.</p></div>
+  <div class="why" id="wy"></div>
+</div></section>
+
+<section class="sec" id="services" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>One team for your website and your Google presence.</h2><p>A great site nobody finds is just a brochure. We handle the build, the search side and the ads together, so they actually work together.</p></div>
   <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.inc div{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.inc i{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(61,224,196,.12);color:var(--c);font-style:normal;font-weight:700}
+.inc h3{font:600 16px Inter,sans-serif;letter-spacing:0;margin:0 0 4px}.inc p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+@media(max-width:960px){.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.inc{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="includes" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Every website comes ready to bring in enquiries.</h2><p>No bare templates. These come as standard, so your site starts working from launch day.</p></div>
+  <div class="inc" id="inc"></div>
 </div></section>
 
 <style>
@@ -133,11 +159,32 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 .plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.plan li::before{content:"✓";color:var(--c);font-weight:700}
 .plan .btn{justify-content:center}.plan:not(.hot) .btn{background:transparent;border:1px solid var(--line)}.plan:not(.hot) .btn:hover{border-color:var(--b);box-shadow:none}
 @media(max-width:960px){.price{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.pick{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:start;margin-top:40px;padding:34px 30px;border-radius:var(--r);border:1px dashed rgba(185,166,255,.35)}
+.pick h3{font-size:clamp(24px,2.6vw,32px)}.pick p{margin:0 0 12px;color:var(--mute)}.pick p b{color:var(--ink);font-weight:600}.pick em{font-style:normal;color:var(--c);font-weight:600}
+@media(max-width:760px){.pick{grid-template-columns:1fr}}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line)}.cmp thead th{font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--bg2)}
+.cmp tbody th{font-weight:600}.cmp td{color:var(--mute)}.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp tr.us{background:linear-gradient(90deg,rgba(255,90,54,.16),rgba(91,71,201,.12))}.cmp tr.us th,.cmp tr.us td{color:var(--ink)}
+.tw{overflow-x:auto}@media(max-width:700px){.cmp{min-width:620px}}
 </style>
 <section class="sec" id="pricing" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><h2>Website packages</h2><p>Clear, fixed prices for small businesses, stores and startups. Pick a starting point — we'll tailor the rest.</p></div>
+  <div class="head rv"><h2>Simple prices. No surprises.</h2><p>Pay once, own your website. Every package starts with a free homepage preview, so you see the direction before you commit.</p></div>
   <div class="price" id="pr"></div>
   <p class="note">Prices in USD. Every package includes one month of maintenance after launch.</p>
+  <div class="pick rv"><h3>Not sure which one?</h3><div><p><b>“I just need to look professional.”</b> People find you by word of mouth and check you out online. Pick <em>Basic</em> or <em>Standard</em>.</p><p><b>“I want to sell online.”</b> You need products, a cart and payments. Pick <em>Premium</em>.</p></div></div>
+</div></section>
+
+<section class="sec" id="compare" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Why not an agency, a freelancer or DIY?</h2><p>Every other route costs more, takes longer, or leaves the work with you.</p></div>
+  <div class="tw rv"><table class="cmp">
+    <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Time to launch</th><th scope="col">Who does the work</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Big agency</th><td>Thousands upfront</td><td>Weeks to months</td><td>You manage them</td></tr>
+      <tr><th scope="row">Freelancer</th><td>Varies a lot</td><td>Hard to predict</td><td>You, after launch</td></tr>
+      <tr><th scope="row">DIY website builder</th><td>Monthly fee + your time</td><td>Your evenings</td><td>All of it, you</td></tr>
+      <tr class="us"><th scope="row">DM Labz</th><td>Fixed, from $99</td><td>Preview first, then a clear date</td><td>We handle it</td></tr>
+    </tbody></table></div>
 </div></section>
 
 <style>
@@ -193,8 +240,27 @@ header.s{background:rgba(12,10,23,.75);backdrop-filter:blur(14px);border-bottom:
 @media(max-width:960px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.proc{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="process" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="head rv"><h2>How a project runs</h2><p>A clear four-step path from first call to launch, with check-ins at every stage.</p></div>
+  <div class="head rv"><h2>See it before you pay.</h2><p>Four steps, and nothing is owed until you have seen your homepage and said yes.</p></div>
   <div class="proc" id="pc"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{padding:12px 20px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);font-weight:500;transition:border-color .3s,color .3s}.chips span:hover{border-color:var(--a);color:#fff}
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 18px Inter,sans-serif}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:26px;color:var(--b);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}.faq details p{margin:0 0 22px;color:var(--mute)}
+</style>
+<section class="sec" id="industries"><div class="wrap">
+  <div class="head rv"><h2>Built for local businesses like yours.</h2><p>A contractor, a clinic and a boutique don't need the same website. We build around how your customers search and buy.</p></div>
+  <div class="chips rv" id="ch"></div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Questions, answered.</h2><p>The things owners ask us most before getting started.</p></div>
+  <div class="faq rv" id="fq"></div>
 </div></section>
 
 <style>
@@ -212,14 +278,14 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.6)}select optio
 <section class="sec" id="contact"><div class="wrap">
   <div class="cta2 rv">
     <i style="width:300px;height:300px;top:-120px;left:-80px"></i><i style="width:200px;height:200px;bottom:-60px;right:-40px;animation-delay:-3s"></i>
-    <h2>Let's make it move.</h2>
-    <p>Tell us what you're launching. We'll come back within one working day with ideas and a plan.</p>
+    <h2>Let's get you found.</h2>
+    <p>Tell us what you do, where you work and what you want more of. We'll reply within one working day and start on your free homepage preview.</p>
     <form id="f">
       <label>Name<input id="fn" required placeholder="Your name"></label>
       <label>Email<input id="fe" type="email" required placeholder="you@company.com"></label>
       <label class="full">What do you need?<select id="fs"><option>Website development</option><option>Local SEO</option><option>Mobile app development</option><option>Domain & hosting</option><option>Google & social media ads</option><option>Marketing consulting</option><option>Not sure yet</option></select></label>
-      <label class="full">Project details<textarea id="fm" rows="4" placeholder="Goals, timing, budget range"></textarea></label>
-      <div class="full" style="text-align:center"><button class="btn" type="submit">Send brief →</button><p class="ok" id="ok">Thanks — this is a demo form, so nothing was sent.</p></div>
+      <label class="full">About your business<textarea id="fm" rows="4" placeholder="What you do, the areas you serve, and your current website (if any)"></textarea></label>
+      <div class="full" style="text-align:center"><button class="btn" type="submit">Get my free preview →</button><p class="ok" id="ok">Thanks — this is a demo form, so nothing was sent.</p></div>
     </form>
   </div>
 </div></section>
@@ -234,10 +300,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </style>
 <footer><div class="wrap">
   <div class="ft">
-    <div><a class="logo" href="#top"><i></i>DM Labz</a><p style="color:var(--mute);max-width:320px">Your local marketing partner — websites, apps, hosting and ads under one roof.</p></div>
-    <div><h4>Studio</h4><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#process">Process</a></div>
+    <div><a class="logo" href="#top"><i></i>DM Labz</a><p style="color:var(--mute);max-width:320px">Built for Main Street businesses. Websites, local SEO, hosting and ads — one team, plain answers.</p></div>
+    <div><h4>Studio</h4><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#process">How it works</a><a href="#faq">FAQ</a></div>
     <div><h4>Services</h4><a href="#services">Website development</a><a href="#services">Local SEO</a><a href="#services">Google & social ads</a><a href="#pricing">Website pricing</a></div>
-    <div><h4>Say hello</h4><a href="#contact">Start a project</a><a href="#contact">Book a call</a></div>
+    <div><h4>Say hello</h4><a href="#contact">Get a free preview</a><a href="#contact">Book a call</a></div>
   </div>
   <div class="big">DM Labz</div>
   <div class="legal"><span>© 2026 Digital Marketing Labz</span><span>Demo build</span></div>
@@ -259,19 +325,26 @@ const ic={
  pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/>'};
 const svc=[
- ['web','#ff5a36','Website Development','Affordable, well-built websites for local stores, service businesses, e-commerce startups and professionals.'],
- ['pin','#14b89c','Local SEO','Rank in local search and on Google Maps, so nearby customers find you before your competitors.'],
- ['phone','#7b61ff','Mobile App Development','Hybrid apps from one codebase that run fast on both iOS and Android and scale as you grow.'],
- ['globe','#3b82f6','Domain & Hosting','Low-cost .com, .ca and .net domains with fast, secure hosting, free SSL and round-the-clock support.'],
- ['chart','#e83e8c','Google & Social Ads','Targeted Google, Facebook, Instagram and LinkedIn campaigns built to lift traffic, leads and ROI.'],
- ['spark','#f5a524','Marketing Consulting','Stuck on a specific marketing problem? Get expert guidance and a plan tailored to your business.']];
+ ['web','#ff5a36','Website Development','A fast, mobile-first website that explains what you do in seconds and makes calling or enquiring one tap away.'],
+ ['pin','#14b89c','Local SEO','Your Google Business Profile, service pages and listings set up so you show up on Google and Maps in the areas you serve.'],
+ ['chart','#e83e8c','Google & Social Ads','Google, Facebook and Instagram ads aimed at people near you who are ready to buy — tracked so you see what each lead costs.'],
+ ['globe','#3b82f6','Domain & Hosting','Your .com, .ca or .net, fast secure hosting and SSL, all looked after so you never have to think about it.'],
+ ['phone','#7b61ff','Mobile Apps','One app for iPhone and Android, built from a single codebase — for bookings, loyalty or ordering.'],
+ ['spark','#f5a524','Marketing Advice','Stuck on something specific? A straight-talking session on what to fix first, and what to skip.']];
 $('#svc').innerHTML=svc.map(([k,c,h,p],i)=>`<div class="card rv" style="--k:${c};transition-delay:${i%3*.1}s"><div class="ic"><svg viewBox="0 0 24 24">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const pr=[
- ['Basic','$99','Startups, individuals and new businesses',['Single-page, business-focused design','Website development','Basic SEO setup','Domain + hosting available as add-on','1 month maintenance'],0],
- ['Standard','$499','Small businesses, local stores and portfolios',['Business-focused design','Up to 5 mobile- and SEO-friendly pages','Product or work gallery','Basic SEO setup','Domain + hosting free for the first year','1 month maintenance'],1],
- ['Premium','$899','E-commerce, business, news and listing sites',['Product-focused design','WordPress website development','10+ mobile- and SEO-friendly pages','Product gallery + payment gateway setup','Domain + hosting free for the first year','1 month maintenance'],0]];
-$('#pr').innerHTML=pr.map(([n,a,f,l,h],i)=>`<div class="plan rv${h?' hot':''}" style="transition-delay:${i*.1}s">${h?'<span class="tag">Most popular</span>':''}<h3>${n.toUpperCase()}</h3><div class="amt">${a} <small>one-time</small></div><p class="for">${f}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Get started →</a></div>`).join('');
+ ['Basic','$99','For getting online · startups and new businesses',['One-page site that says what you do and how to reach you','Made for phones, with tap-to-call and an enquiry form','Set up so Google can read it','Domain + hosting available as an add-on','1 month of edits after launch'],0],
+ ['Standard','$499','For looking like the best choice · local stores and services',['Up to 5 pages, one for each main service','Gallery of your real work or products','Google-ready titles, sitemap and page setup','Domain + hosting free for the first year','1 month of edits after launch'],1],
+ ['Premium','$899','For selling online · e-commerce and catalogue sites',['WordPress site with 10+ product or service pages','Product gallery, cart and payment gateway setup','Google-ready product pages','Domain + hosting free for the first year','1 month of edits after launch'],0]];
+$('#pr').innerHTML=pr.map(([n,a,f,l,h],i)=>`<div class="plan rv${h?' hot':''}" style="transition-delay:${i*.1}s">${h?'<span class="tag">Most popular</span>':''}<h3>${n.toUpperCase()}</h3><div class="amt">${a} <small>one-time · you own it</small></div><p class="for">${f}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Get my free preview →</a></div>`).join('');
+const wy=[['Page one wins','If you are not on the first screen of results, most people never see the rest of your website.'],['Demand is already there','People near you are searching for what you sell right now. The job is being the business they find.'],['Fixed price, no guessing','You know the full cost before we start. No hourly meter, no surprise invoices.'],['Talk to the builders','The people who build your site are the people who answer. No chatbot, no relay.']];
+$('#wy').innerHTML=wy.map(([h,p],i)=>`<div class="rv" style="transition-delay:${i*.08}s"><b>0${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+const inc=[['📱','Made for phones','Most customers find you on a phone first.'],['📞','Tap to call','One tap from any page to reach you.'],['✉️','Enquiry form','Lands in your inbox, tested before launch.'],['🗂️','A page per service','So Google can match you to each job.'],['📍','Your service areas','Mention the towns and neighbourhoods you cover.'],['🔎','Google setup','Titles, sitemap and the details search engines read.'],['🖼️','Your real work','Photos of your jobs and products, not stock.'],['🔒','SSL & secure hosting','The padlock in the browser, set up for you.']];
+$('#inc').innerHTML=inc.map(([e,h,p],i)=>`<div class="rv" style="transition-delay:${i%4*.06}s"><i aria-hidden="true">${e}</i><span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
+$('#ch').innerHTML=['Contractors & trades','Salons & spas','Clinics & wellness','Restaurants & cafés','Retail stores','Law & accounting','Real estate','E-commerce brands','Cleaning services','Auto & repair','Fitness studios','Non-profits & unions'].map(t=>`<span>${t}</span>`).join('');
+const fq=[['Do I have to pay before I see anything?','No. We design your homepage first and send you a link. If the direction is not right, you walk away.'],['Do I own my website?','Yes. Our packages are one-time payments, and the site is yours once it is paid for.'],['Is hosting included?','Standard and Premium include a domain and hosting free for the first year. On Basic it is an add-on.'],['How long does it take?','Once we have your content and approval on the preview, we agree a launch date up front so you are not left guessing.'],['Do you guarantee Google rankings?','No one honestly can, because nobody controls Google. We do the work that gives you the best chance: the right pages, a set-up Google profile and clean technical basics.'],['What do you need from me?','Your logo if you have one, photos of your work, the services you offer and the areas you serve. We help with the wording.'],['Can you fix the website I already have?','Often, yes. Send us the link and we will tell you honestly whether it is worth fixing or rebuilding.']];
+$('#fq').innerHTML=fq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const G={n:[1280,495,640,358,390,349],r:[1164,450,581,325,390,394]};
 const wk=[
@@ -291,7 +364,7 @@ $('#wk').innerHTML=wk.map(([t,s,u,k,c,g],i)=>{const [iw,ih,tc,th,mc,mh]=G[g],w='
 </figure>
 <div class="pinfo"><div><h3>${t.replace('&','&amp;')}</h3><small>${s}</small></div><span class="go" aria-hidden="true">↗</span></div></a>`}).join('');
 
-const pc=[['Discover','A focused call to understand your business, customers and goals.','25%'],['Plan','A clear scope, page plan and quote for you to approve.','50%'],['Build','Your site, app or campaign built, reviewed and refined with you.','75%'],['Launch & grow','We go live, then track results and keep improving.','100%']];
+const pc=[['Tell us about you','A short form or a quick call: what you do, where you work and what you want more of.','25%'],['See your free preview','We design your homepage and send you a live link. Ask for changes, or walk away.','50%'],['Approve & build','Happy with it? We build the full site and set it up for Google.','75%'],['Launch & get found','We go live on your domain, connect your Google profile and keep improving.','100%']];
 $('#pc').innerHTML=pc.map(([h,p,w],i)=>`<div class="step rv" style="--w:${w};transition-delay:${i*.1}s"><b>0${i+1}</b><h3>${h}</h3><p>${p}</p><div class="bar"><i></i></div></div>`).join('');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
