@@ -240,3 +240,6 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 .band h2{font-size:clamp(28px,3.6vw,46px);max-width:620px}.band p{color:var(--mute);margin:12px 0 0;max-width:560px}
 .band-a{display:flex;gap:12px;flex-wrap:wrap}
 .pg-contact #contact{padding-top:70px}
+.logo{white-space:nowrap}
+@media(max-width:1180px){.menu{gap:22px}}
+@media(max-width:1060px){.nav .btn{display:none}}
