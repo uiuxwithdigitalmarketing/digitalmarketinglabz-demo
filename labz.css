@@ -124,6 +124,9 @@ button.pill{border:0;cursor:pointer;font:600 16px Inter,sans-serif}
 .end.c .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px clamp(32px,6vw,100px);align-items:end}.end.c .hd{display:block}
 .end.c .ac{padding:clamp(24px,2.6vw,36px);border-radius:26px;background:rgba(18,14,36,.88);border:1px solid rgba(255,255,255,.16)}.end.c .ac p{margin:0 0 26px;font-size:18px}.end.c .go2 a{flex:1 1 200px;justify-content:center}
 .end.c::before{background:linear-gradient(rgba(12,10,23,1),rgba(12,10,23,.1) 26%,rgba(12,10,23,.42) 55%,rgba(12,10,23,.94))}
+/* keep each photo's subject clear of the text */
+@media(min-width:901px){.end.a>img,.end.b>img{width:136%;max-width:none}.end.b>img{left:auto;right:0}}
+.pg-mobile-apps .end>img{filter:brightness(1.8)}.pg-work .end>img{filter:brightness(1.6)}.pg-domain-hosting .end>img{filter:brightness(1.3)}.pg-process .end>img{filter:brightness(.55)}.pg-marketing-advice .end>img{filter:brightness(.8)}
 @media(max-width:900px){.end.c .in{grid-template-columns:minmax(0,1fr)}.end.b{align-items:end}.end.a::before,.end.b::before{background:linear-gradient(#0c0a17,rgba(12,10,23,.15) 24%,rgba(12,10,23,.8) 60%,rgba(12,10,23,.96))}}
 
 /* service intro split */
