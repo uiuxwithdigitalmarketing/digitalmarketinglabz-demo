@@ -36,7 +36,7 @@ function hop(to){
 }
 
 /* one scroll loop */
-const frame=$('.frame'),deck=$$('.deck .proj'),
+const frame=$('.frame'),
   idx=$$('.idx a').map(a=>({a,t:document.getElementById(a.hash.slice(1))})).filter(x=>x.t);
 /* route map */
 const routes=$$('.rt').map(el=>{const m=$('.rt-map',el),d=$('.dn',m),L=d.getTotalLength(),s=$$('.rs',m),n=$$('.rn',m),pin=$('.rp',m);d.style.strokeDasharray=L;const a=[150,450,750,1050].map(x=>{let lo=0,hi=L;for(let i=0;i<24;i++){const q=(lo+hi)/2;d.getPointAtLength(q).x<x?lo=q:hi=q}return lo/L});return {a,el,m,d,L,s,n,pin,g:0,p:still?1:0,h:null}});
@@ -54,7 +54,6 @@ function run(){
   tick=false;const vh=innerHeight;
   if(frame&&!still){const r=frame.getBoundingClientRect();frame.style.setProperty('--p',clamp((vh-r.top)/(vh*.75)).toFixed(3));frame.style.setProperty('--q',clamp((vh*.3-r.top)/(vh*.6)).toFixed(3))}
   lits.forEach(({el,w})=>{const r=el.getBoundingClientRect(),p=clamp((vh*.88-r.top)/(vh*.38+r.height));w.forEach((s,i)=>s.style.setProperty('--o',(.24+.76*clamp(p*w.length*1.15-i)).toFixed(2)))});
-  if(!still)deck.forEach((c,i)=>{const n=deck[i+1];if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect();c.style.setProperty('--d',clamp(1-(b.top-a.top-12)/a.height).toFixed(3))});
   routes.forEach(o=>{const r=o.m.getBoundingClientRect();o.g=clamp((vh*.72-r.top)/(innerWidth<1001?r.height*.85:Math.max(200,vh*.72-150)))});
   if(idx.length){let k=0;idx.forEach((x,i)=>{if(x.t.getBoundingClientRect().top<vh*.4)k=i});idx.forEach((x,i)=>{x.a.classList.toggle('on',i===k);i===k?x.a.setAttribute('aria-current','true'):x.a.removeAttribute('aria-current')})}
   if(mk){
@@ -67,7 +66,7 @@ const ask=()=>{if(!tick){tick=true;requestAnimationFrame(run)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);run();
 
 /* cursor light on joined grids */
-if(matchMedia('(pointer:fine)').matches)$$('.jg').forEach(g=>g.addEventListener('pointermove',e=>{const c=e.target.closest('.jg>*');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+if(matchMedia('(pointer:fine)').matches)$$('.jg,.sv').forEach(g=>g.addEventListener('pointermove',e=>{const c=e.target.closest('.jg>*,.sv>*');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 
 /* one answer open at a time, per group */
 $$('.qa').forEach(g=>g.addEventListener('toggle',e=>{if(e.target.open)$$('details[open]',g).forEach(d=>{if(d!==e.target)d.open=false})},true));
@@ -104,6 +103,17 @@ if(nd){const b=$('.nb',nd),set=v=>{nd.classList.toggle('op',v);b.setAttribute('a
   nd.addEventListener('focusout',e=>{if(innerWidth>860&&!nd.contains(e.relatedTarget))set(false)});
   document.addEventListener('click',e=>{if(!nd.contains(e.target))set(false)});
   if($('.sub a.on',nd))$('a',nd).classList.add('on')}
+
+/* search test: switch and typed queries */
+const sp=$('.serp');
+if(sp){const bs=$$('[data-seek]');bs.forEach(b=>b.addEventListener('click',()=>{press(bs,b);const on=b.dataset.seek==='1';sp.classList.toggle('up',on);$('.me small',sp).textContent=on?'Open now, two streets away':'Page two'}));
+  if(!still){const ty=$('#ty'),Q=['plumber near me','bridal makeup near me','rug store toronto','lunch near me'];let q=0,n=Q[0].length,d=-1,v=false;
+    new IntersectionObserver(e=>{v=e[0].isIntersecting}).observe(sp);
+    const step=()=>{let w=70;if(v){n+=d;if(n<=0){d=1;q=(q+1)%Q.length;w=350}else if(n>=Q[q].length&&d>0){d=-1;w=2200}else if(d<0)w=32;ty.textContent=Q[q].slice(0,Math.max(0,n))||'\u200b'}setTimeout(step,w)};setTimeout(step,2200)}}
+
+/* sideways gallery */
+const gl=$('#gal');
+if(gl){const go=d=>gl.scrollBy({left:d*(gl.firstElementChild.offsetWidth+20),behavior:still?'auto':'smooth'});$('#gp').onclick=()=>go(-1);$('#gx2').onclick=()=>go(1)}
 
 /* contact form (demo) */
 const f=$('#f');
