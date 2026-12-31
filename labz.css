@@ -315,3 +315,14 @@ button.pill{border:0;cursor:pointer;font:600 16px Inter,sans-serif}
 .tor.draw .t2 path{transition-delay:.9s}.tor.draw.go path{stroke-dashoffset:0}
 footer{overflow-x:clip}
 @media(max-width:760px){.tor{width:1080px;max-width:none;margin-left:calc(50% - 540px)}.pgh{min-height:min(560px,76svh)}.pgh::before{background:linear-gradient(0deg,#0c0a17 0%,rgba(12,10,23,.72) 45%,rgba(12,10,23,.5) 100%)}}
+
+/* hero photo tuning */
+.hero::before{display:none}
+.hstick::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(62% 58% at 50% 48%,rgba(5,4,11,.62),rgba(5,4,11,.2) 70%,rgba(5,4,11,.45)),linear-gradient(transparent 70%,#05040b)}
+.hero .hbg{opacity:.62}
+.hero h1 span:nth-child(2) b{color:#c9bcff}
+.hero .eyebrow,.hero .stats small{color:rgba(244,241,255,.85)}.hero p.lead{color:rgba(244,241,255,.88)}
+.pgh::before{background:linear-gradient(90deg,rgba(12,10,23,.9) 0%,rgba(12,10,23,.66) 42%,rgba(20,14,44,.12) 100%),linear-gradient(0deg,#0c0a17 0%,rgba(12,10,23,.25) 38%,rgba(12,10,23,.45) 100%)}
+.pg-website-development .hbg,.pg-pricing .hbg,.pg-free-check .hbg,.pg-marketing-advice .hbg{width:145%;max-width:none}
+.pg-free-check .hbg{filter:brightness(2.1) saturate(.9)}.pg-industries .hbg{filter:brightness(1.7)}.pg-about .hbg{filter:brightness(1.35)}.pg-mobile-apps .hbg{filter:brightness(1.25)}
+@media(max-width:760px){.pgh::before{background:linear-gradient(0deg,#0c0a17 0%,rgba(12,10,23,.7) 45%,rgba(12,10,23,.4) 100%)}}
