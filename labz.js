@@ -39,13 +39,12 @@ function hop(to){
 const frame=$('.frame'),deck=$$('.deck .proj'),
   idx=$$('.idx a').map(a=>({a,t:document.getElementById(a.hash.slice(1))})).filter(x=>x.t);
 /* route map */
-const routes=$$('.rt').map(el=>{const m=$('.rt-map',el),d=$('.dn',m),L=d.getTotalLength(),s=$$('.rs',m),n=$$('.rn',m),pin=$('.rp',m);d.style.strokeDasharray=L;return {el,m,d,L,s,n,pin,g:0,p:still?1:0,h:null}});
-const at4=[.04,.345,.655,.96];
+const routes=$$('.rt').map(el=>{const m=$('.rt-map',el),d=$('.dn',m),L=d.getTotalLength(),s=$$('.rs',m),n=$$('.rn',m),pin=$('.rp',m);d.style.strokeDasharray=L;const a=[150,450,750,1050].map(x=>{let lo=0,hi=L;for(let i=0;i<24;i++){const q=(lo+hi)/2;d.getPointAtLength(q).x<x?lo=q:hi=q}return lo/L});return {a,el,m,d,L,s,n,pin,g:0,p:still?1:0,h:null}});
 function drive(){
-  routes.forEach(o=>{const t=still?1:(o.h===null?.04+o.g*.92:at4[o.h]);if(Math.abs(t-o.p)<.0005&&o.done)return;o.done=true;o.p+=(t-o.p)*(still?1:.09);
+  routes.forEach(o=>{const t=still?o.a[3]:(o.h===null?o.a[0]+o.g*(o.a[3]-o.a[0]):o.a[o.h]);if(Math.abs(t-o.p)<.0005&&o.done)return;o.done=true;o.p+=(t-o.p)*(still?1:.09);
     const q=o.d.getPointAtLength(o.p*o.L);o.pin.style.left=q.x/12+'%';o.pin.style.top=q.y/6+'%';o.d.style.strokeDashoffset=o.L*(1-o.p);
-    o.el.style.setProperty('--p',clamp((o.p-.04)/.92).toFixed(4));
-    let k=0;at4.forEach((a,i)=>{const on=o.p>=a-.03;if(on)k=i;o.s[i].classList.toggle('on',on);o.n[i].classList.toggle('on',on)});o.s.forEach((x,i)=>x.classList.toggle('now',i===k))});
+    o.el.style.setProperty('--p',clamp((o.p-o.a[0])/(o.a[3]-o.a[0])).toFixed(4));
+    let k=0;o.a.forEach((a,i)=>{const on=o.p>=a-.012;if(on)k=i;o.s[i].classList.toggle('on',on);o.n[i].classList.toggle('on',on)});o.s.forEach((x,i)=>x.classList.toggle('now',i===k))});
   if(!still&&routes.some(o=>o.v))requestAnimationFrame(drive);else going=false}
 let going=false;const go4=()=>{if(!going){going=true;requestAnimationFrame(drive)}};
 if(routes.length){const ro=new IntersectionObserver(e=>{e.forEach(x=>{routes.find(o=>o.m===x.target).v=x.isIntersecting});go4()});routes.forEach(o=>{ro.observe(o.m);o.s.forEach((x,i)=>{x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')o.h=i});x.addEventListener('pointerleave',()=>o.h=null)})});go4()}
@@ -56,7 +55,7 @@ function run(){
   if(frame&&!still){const r=frame.getBoundingClientRect();frame.style.setProperty('--p',clamp((vh-r.top)/(vh*.75)).toFixed(3));frame.style.setProperty('--q',clamp((vh*.3-r.top)/(vh*.6)).toFixed(3))}
   lits.forEach(({el,w})=>{const r=el.getBoundingClientRect(),p=clamp((vh*.88-r.top)/(vh*.38+r.height));w.forEach((s,i)=>s.style.setProperty('--o',(.24+.76*clamp(p*w.length*1.15-i)).toFixed(2)))});
   if(!still)deck.forEach((c,i)=>{const n=deck[i+1];if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect();c.style.setProperty('--d',clamp(1-(b.top-a.top-12)/a.height).toFixed(3))});
-  routes.forEach(o=>{const r=o.m.getBoundingClientRect();o.g=clamp((vh*.72-r.top)/(innerWidth<1001?r.height:vh*.5+r.height*.25))});
+  routes.forEach(o=>{const r=o.m.getBoundingClientRect();o.g=clamp((vh*.72-r.top)/(innerWidth<1001?r.height*.85:Math.max(200,vh*.72-150)))});
   if(idx.length){let k=0;idx.forEach((x,i)=>{if(x.t.getBoundingClientRect().top<vh*.4)k=i});idx.forEach((x,i)=>{x.a.classList.toggle('on',i===k);i===k?x.a.setAttribute('aria-current','true'):x.a.removeAttribute('aria-current')})}
   if(mk){
     let t=null;const on=$('.idx a.on .slot');
