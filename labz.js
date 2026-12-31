@@ -92,3 +92,7 @@ if(f){
   f.addEventListener('submit',e=>{e.preventDefault();$('#ok').style.display='block';f.reset()});
 }
 })();
+
+/* Toronto skyline draws itself when the footer arrives */
+(()=>{const t=document.querySelector('.tor');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;t.classList.add('draw');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){t.classList.add('go');o.disconnect()}},{threshold:.2}).observe(t)})();

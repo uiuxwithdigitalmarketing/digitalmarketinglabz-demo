@@ -45,7 +45,7 @@ m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.r
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()}).observe(hero);
  let sm=0,smx=0,smy=0;
  function draw(t){
-  cx.globalCompositeOperation='source-over';cx.fillStyle='#05040b';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);
   cx.globalCompositeOperation='lighter';
   for(const s of stars){const a=.25+.35*Math.sin(t*.0012+s[3]);cx.fillStyle=`rgba(255,255,255,${a*s[2]})`;cx.fillRect(s[0]*W,s[1]*H,s[2],s[2])}
   sm+=(ease(cl((prog-.08)/.62,0,1))-sm)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;

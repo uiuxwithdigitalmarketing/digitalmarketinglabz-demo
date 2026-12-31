@@ -285,3 +285,33 @@ button.pill{border:0;cursor:pointer;font:600 16px Inter,sans-serif}
 .ex .ar{display:grid;color:inherit}.res .sc small{margin-left:10px}.plans.pick2 .pl:not(.sel){opacity:.6}
 @media(max-width:640px){.mock .f1b,.mock .f5b{right:0}.mock .f1a,.mock .f4a,.mock .f5a{left:0}.ex .ar{display:none}}
 @media(max-width:640px){.lanes tr.act td,.lanes tr.act th{padding-block:4px}}
+
+/* hero photos */
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pgh{display:grid;align-items:end;min-height:min(680px,82svh);padding-bottom:clamp(56px,7vw,96px);isolation:isolate}
+.pgh>.wrap{width:100%;z-index:3}
+.pgh .hbg{z-index:-1;object-position:center 40%;filter:saturate(.85)}
+.pgh::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(12,10,23,.93) 0%,rgba(12,10,23,.74) 42%,rgba(20,14,44,.3) 100%),linear-gradient(0deg,#0c0a17 0%,rgba(12,10,23,.35) 38%,rgba(12,10,23,.5) 100%)}
+.pgh-bg{position:absolute;inset:0;z-index:1;mix-blend-mode:screen;opacity:.5;overflow:hidden}
+.pgh p{color:#cfcae4}.crumb{color:#c3bddb}
+.hero .hbg{opacity:.5;object-position:center 60%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+
+/* 3D digital waves */
+.wv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pgh .wv{z-index:2;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.35),#000 55%);mask:linear-gradient(90deg,rgba(0,0,0,.35),#000 55%)}
+.jg .wv{opacity:.5;transition:opacity .4s;-webkit-mask:linear-gradient(#000 45%,rgba(0,0,0,.25) 80%);mask:linear-gradient(#000 45%,rgba(0,0,0,.25) 80%)}
+.jg a:hover .wv,.jg a:focus-visible .wv{opacity:1}
+.jg a>:not(.wv){z-index:1}.jg a>:is(h3,p,svg){position:relative}
+.srow{overflow:hidden;padding-inline:4px}.srow .wv{opacity:.42;transition:opacity .4s;-webkit-mask:linear-gradient(90deg,transparent 18%,#000 60%,rgba(0,0,0,.5));mask:linear-gradient(90deg,transparent 18%,#000 60%,rgba(0,0,0,.5))}
+.srow:hover .wv,.srow:focus-visible .wv{opacity:.95}.srow>:not(.wv){position:relative}.srow p{color:#c3bddb}.srow .gl{background:rgba(20,16,38,.85)}
+.srow::before{inset:0;border-radius:0}
+.srow{min-height:150px}
+
+/* Toronto skyline */
+.tor{display:block;width:100%;height:auto;margin:clamp(40px,6vw,76px) 0 22px;fill:none;stroke:url(#tg);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tor .t1{stroke-width:2.2}.tor .t2{stroke-width:1.1;opacity:.5}
+.tor .tl{fill:#ff5a36;stroke:none;animation:blink 2.2s infinite}
+.tor.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
+.tor.draw .t2 path{transition-delay:.9s}.tor.draw.go path{stroke-dashoffset:0}
+footer{overflow-x:clip}
+@media(max-width:760px){.tor{width:1080px;max-width:none;margin-left:calc(50% - 540px)}.pgh{min-height:min(560px,76svh)}.pgh::before{background:linear-gradient(0deg,#0c0a17 0%,rgba(12,10,23,.72) 45%,rgba(12,10,23,.5) 100%)}}
