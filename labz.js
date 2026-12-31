@@ -36,19 +36,31 @@ function hop(to){
 }
 
 /* one scroll loop */
-const frame=$('.frame'),deck=$$('.deck .proj'),procs=$$('.pr2').map(p=>({p,li:$$('.steps li',p),n:$('.num',p),t:$('.track',p),k:-1})),
+const frame=$('.frame'),deck=$$('.deck .proj'),
   idx=$$('.idx a').map(a=>({a,t:document.getElementById(a.hash.slice(1))})).filter(x=>x.t);
+/* route map */
+const routes=$$('.rt').map(el=>{const m=$('.rt-map',el),d=$('.dn',m),L=d.getTotalLength(),s=$$('.rs',m),n=$$('.rn',m),pin=$('.rp',m);d.style.strokeDasharray=L;return {el,m,d,L,s,n,pin,g:0,p:still?1:0,h:null}});
+const at4=[.04,.345,.655,.96];
+function drive(){
+  routes.forEach(o=>{const t=still?1:(o.h===null?.04+o.g*.92:at4[o.h]);if(Math.abs(t-o.p)<.0005&&o.done)return;o.done=true;o.p+=(t-o.p)*(still?1:.09);
+    const q=o.d.getPointAtLength(o.p*o.L);o.pin.style.left=q.x/12+'%';o.pin.style.top=q.y/6+'%';o.d.style.strokeDashoffset=o.L*(1-o.p);
+    o.el.style.setProperty('--p',clamp((o.p-.04)/.92).toFixed(4));
+    let k=0;at4.forEach((a,i)=>{const on=o.p>=a-.03;if(on)k=i;o.s[i].classList.toggle('on',on);o.n[i].classList.toggle('on',on)});o.s.forEach((x,i)=>x.classList.toggle('now',i===k))});
+  if(!still&&routes.some(o=>o.v))requestAnimationFrame(drive);else going=false}
+let going=false;const go4=()=>{if(!going){going=true;requestAnimationFrame(drive)}};
+if(routes.length){const ro=new IntersectionObserver(e=>{e.forEach(x=>{routes.find(o=>o.m===x.target).v=x.isIntersecting});go4()});routes.forEach(o=>{ro.observe(o.m);o.s.forEach((x,i)=>{x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')o.h=i});x.addEventListener('pointerleave',()=>o.h=null)})});go4()}
+
 let tick=false;
 function run(){
   tick=false;const vh=innerHeight;
   if(frame&&!still){const r=frame.getBoundingClientRect();frame.style.setProperty('--p',clamp((vh-r.top)/(vh*.75)).toFixed(3));frame.style.setProperty('--q',clamp((vh*.3-r.top)/(vh*.6)).toFixed(3))}
   lits.forEach(({el,w})=>{const r=el.getBoundingClientRect(),p=clamp((vh*.88-r.top)/(vh*.38+r.height));w.forEach((s,i)=>s.style.setProperty('--o',(.24+.76*clamp(p*w.length*1.15-i)).toFixed(2)))});
   if(!still)deck.forEach((c,i)=>{const n=deck[i+1];if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect();c.style.setProperty('--d',clamp(1-(b.top-a.top-12)/a.height).toFixed(3))});
-  procs.forEach(o=>{let k=0;o.li.forEach((l,i)=>{if(l.getBoundingClientRect().top<vh*.55)k=i});if(k===o.k)return;o.k=k;o.li.forEach((l,i)=>l.classList.toggle('on',i===k));o.n.textContent=k+1;o.t.style.setProperty('--w',(k+1)/o.li.length*100+'%')});
+  routes.forEach(o=>{const r=o.m.getBoundingClientRect();o.g=clamp((vh*.72-r.top)/(innerWidth<1001?r.height:vh*.5+r.height*.25))});
   if(idx.length){let k=0;idx.forEach((x,i)=>{if(x.t.getBoundingClientRect().top<vh*.4)k=i});idx.forEach((x,i)=>{x.a.classList.toggle('on',i===k);i===k?x.a.setAttribute('aria-current','true'):x.a.removeAttribute('aria-current')})}
   if(mk){
     let t=null;const on=$('.idx a.on .slot');
-    slots.forEach(s=>{if((s.closest('.idx')&&s!==on)||!s.offsetWidth||s.closest('.off'))return;if(s.getBoundingClientRect().top<vh*.72)t=s});
+    slots.forEach(s=>{if((s.closest('.idx')&&s!==on)||!s.offsetWidth||s.closest('.off'))return;if((s.closest('.rt-map')||s).getBoundingClientRect().top<vh*.72)t=s});
     if(t)hop(t);
   }
 }
@@ -84,6 +96,15 @@ if(q){
   };
   q.addEventListener('change',draw);draw();
 }
+
+/* services submenu: hover, click, keyboard */
+const nd=$('.nd');
+if(nd){const b=$('.nb',nd),set=v=>{nd.classList.toggle('op',v);b.setAttribute('aria-expanded',v)};
+  b.addEventListener('click',()=>set(!nd.classList.contains('op')));
+  nd.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus()}});
+  nd.addEventListener('focusout',e=>{if(innerWidth>860&&!nd.contains(e.relatedTarget))set(false)});
+  document.addEventListener('click',e=>{if(!nd.contains(e.target))set(false)});
+  if($('.sub a.on',nd))$('a',nd).classList.add('on')}
 
 /* contact form (demo) */
 const f=$('#f');
