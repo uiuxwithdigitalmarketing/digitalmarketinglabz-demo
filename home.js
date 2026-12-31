@@ -5,10 +5,12 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const press=(all,b)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const seen=(el,fn,t=.35)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:t}).observe(el);
 
-/* street: the pin stands over the shop you point at */
-const row=$('.m-row');
-const stand=(s,i)=>{row.style.setProperty('--at',(i+.5)/6);row.style.setProperty('--y',s.offsetTop-44+'px')};
-$$('.m-shop',row).forEach((s,i)=>{['pointerenter','focus'].forEach(v=>s.addEventListener(v,()=>stand(s,i)));if(!i)stand(s,i)});
+/* who we build for: one panel open at a time */
+const pn=$$('.m-pan a');
+pn.forEach(a=>['pointerenter','focus'].forEach(v=>a.addEventListener(v,()=>pn.forEach(x=>x.classList.toggle('on',x===a)))));
+
+/* service cards: glow follows the cursor */
+$$('.sv a').forEach(a=>a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-r.left+'px');a.style.setProperty('--y',e.clientY-r.top+'px')}));
 
 /* phone: plays once, then stays where you leave it */
 const mb=$$('.m-min button'),mv=$$('.m-v');let tm;
